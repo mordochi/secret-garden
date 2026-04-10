@@ -1,4 +1,4 @@
-# 🌿 Product Spec — “Secret Garden” Messaging Experience
+# 🌿 Product Spec — "Secret Garden" Messaging Experience
 
 ## 1. Overview
 
@@ -15,7 +15,7 @@ The product is designed not just as a messaging tool, but as an **emotional proc
 
 The core design principle:
 
-> Users don’t always need a response — they need to feel that their emotions have been acknowledged and released.
+> Users don't always need a response — they need to feel that their emotions have been acknowledged and released.
 
 ### Two Modes of Expression
 
@@ -32,7 +32,7 @@ The core design principle:
 
 - User lands on writing interface
 - Prompt (optional):  
-  _“What would you like to say?”_
+  _"What would you like to say?"_
 
 ---
 
@@ -50,10 +50,10 @@ After writing, user is presented with two options:
 
 ---
 
-#### ✉️ Option A: “Send to Me”
+#### ✉️ Option A: "Send to Me"
 
 **Description:**
-> “This message will be read. If there are thoughts to share, a reply may be sent.”
+> "This message will be read. If there are thoughts to share, a reply may be sent."
 
 **System Behavior:**
 - Message is sent to backend
@@ -62,10 +62,10 @@ After writing, user is presented with two options:
 
 ---
 
-#### 🌱 Option B: “Bury in the Garden”
+#### 🌱 Option B: "Bury in the Garden"
 
 **Description:**
-> “This message will not be read. It will be quietly kept here, like something you’ve put down.”
+> "This message will not be read. It will be quietly kept here, like something you've put down."
 
 **Key UX Principles:**
 - No expectation of response
@@ -78,7 +78,7 @@ After writing, user is presented with two options:
 
 ### 4.1 Submission Behavior
 
-When user clicks “Bury”:
+When user clicks "Bury":
 
 #### Step 1 — Transition (Ritual Moment)
 - The message visually:
@@ -93,10 +93,10 @@ When user clicks “Bury”:
 
 Display one of the following (or randomized):
 
-- “It’s no longer in your hands.”
-- “This has been gently put down.”
-- “It will stay here, and won’t follow you anymore.”
-- “It’s been released.”
+- "It's no longer in your hands."
+- "This has been gently put down."
+- "It will stay here, and won't follow you anymore."
+- "It's been released."
 
 👉 Tone requirements:
 - Neutral
@@ -122,7 +122,22 @@ Display one of the following (or randomized):
 
 ## 5. Data & Backend Design
 
-### 5.1 Bury Mode (Primary Recommendation)
+> ⚠️ **Important:** Bury Mode and Send Mode have completely separate data flows. They share no backend logic. This section must be read as two independent subsystems.
+
+---
+
+### 5.0 Data Flow Overview
+
+| | Bury Mode | Send Mode |
+|---|---|---|
+| Message stored in DB | ❌ Never | ✅ Yes |
+| Human reads content | ❌ Never | ✅ Yes |
+| Retrieval possible | ❌ No | ✅ Via code |
+| Aggregate metrics | ✅ Count only | ✅ Status only |
+
+---
+
+### 5.1 Bury Mode
 
 #### Default Implementation:
 
@@ -137,7 +152,7 @@ Display one of the following (or randomized):
 
 ---
 
-### 5.2 Optional Advanced Mode (Not Default)
+### 5.2 Bury Mode — Optional Advanced Implementation (Not Default)
 
 If needed:
 
@@ -160,15 +175,15 @@ If needed:
 
 ## 6. No-Code / Retrieval Policy
 
-### For “Bury”:
+### For "Bury":
 
 - ❌ No retrieval code
 - ❌ No history
-- ❌ No “view past messages”
+- ❌ No "view past messages"
 
 Optional (low emphasis):
 - Small opt-in:  
-  _“Save a reference code if you may want to revisit”_  
+  _"Save a reference code if you may want to revisit"_  
   (not recommended as default)
 
 ---
@@ -178,7 +193,7 @@ Optional (low emphasis):
 ### 7.1 Avoid Emptiness
 
 To prevent users from feeling:
-> “I just pressed a button and nothing happened”
+> "I just pressed a button and nothing happened"
 
 Ensure:
 
@@ -212,24 +227,26 @@ Ensure:
 
 Mitigation:
 - Clear copy before submission:
-  - “This message will not be read”
+  - "This message will not be read"
 
 ---
 
 ### 8.2 User regrets burying
 
 Design stance:
-- No recovery → reinforces “letting go”
+- No recovery → reinforces "letting go"
 - Product must communicate this implicitly through tone
 
 ---
 
 ### 8.3 User writes harmful content
 
-- Since not stored:
-  - no moderation needed for Bury mode
-- For Send mode:
-  - apply moderation / filtering if required
+#### Bury Mode
+- Message is never stored or read → no moderation action possible or needed
+- No automated keyword scanning in Bury mode (consistent with the "not read" promise)
+
+#### Send Mode
+- See Section 12.10 for full safety protocol
 
 ---
 
@@ -251,7 +268,7 @@ Do NOT track:
 ## 10. Future Extensions
 
 - Seasonal garden visuals (purely aesthetic)
-- Multiple “release rituals” (water, wind, fire metaphor)
+- Multiple "release rituals" (water, wind, fire metaphor)
 - Personalized closing lines (light ML, optional)
 
 ---
@@ -268,7 +285,9 @@ It is:
 The success criteria is not engagement —  
 but whether users leave feeling:
 
-> “Something in me is a little quieter now.”
+> "Something in me is a little quieter now."
+
+---
 
 ## 12. Send Mode — Detailed Specification
 
@@ -304,19 +323,19 @@ The product MUST clearly communicate:
 
 Before submission, display:
 
-> “Every message here will be read.  
-> Some may receive a reply — not all.”
+> "Every message here will be read.  
+> Some may receive a reply — not all."
 
 Optional softer variant:
 
-> “I read every message.  
-> Sometimes I reply, when I feel I can respond well.”
+> "I read every message.  
+> Sometimes I reply, when I feel I can respond well."
 
 ---
 
 ### 12.4 Submission Flow
 
-#### Step 1 — User selects “Send”
+#### Step 1 — User selects "Send"
 
 #### Step 2 — Submit message
 
@@ -326,13 +345,13 @@ User must NOT feel ignored after sending.
 
 Display message:
 
-> “Your message has been received.  
-> I’ll take time to read it.”
+> "Your message has been received.  
+> I'll take time to read it."
 
 Optional variants:
 
-- “I’ll read this carefully.”
-- “This is now with me.”
+- "I'll read this carefully."
+- "This is now with me."
 
 ---
 
@@ -345,7 +364,7 @@ After submission:
 - Generate a **unique message code**
 - Display:
 
-> “If there’s a reply, you can return with this code.”
+> "If there's a reply, you can return with this code."
 
 #### Design Principles:
 
@@ -361,8 +380,8 @@ User enters code → sees:
 
 - Original message (optional: full or partial)
 - Status:
-  - “Not yet replied”
-  - “Reply available”
+  - "Not yet replied"
+  - "Reply available"
 
 ---
 
@@ -379,37 +398,54 @@ Replies must:
 
 #### Example Patterns:
 
-- “You mentioned ___ — I paused there.”
-- “I’m not sure if I’m understanding this right, but…”
-- “It sounds like this isn’t just about X, but also Y.”
+- "You mentioned ___ — I paused there."
+- "I'm not sure if I'm understanding this right, but…"
+- "It sounds like this isn't just about X, but also Y."
 
 ---
 
 ### 12.8 Response Levels (Internal System)
 
-To avoid burnout, responses are tiered:
+To manage responder capacity, responses are tiered. **The responder assigns a level to each message after reading it.**
 
 #### 🟢 Level 1 — No Reply
 - Message is read but not responded to
+- Responder marks as `read` in admin view
+- No notification sent to user (status remains "not yet replied")
 
 #### 🟡 Level 2 — Light Response
 - 1–3 sentences
 - Acknowledges a key point
+- Appropriate when: message is clear but responder has limited capacity, or a brief acknowledgment is more fitting than a full reply
 
 #### 🔴 Level 3 — Full Response
 - Thoughtful, structured reply
+- Appropriate when: message has depth, specificity, or resonance that warrants more
+
+#### Responder Workflow
+
+1. Open admin view of unread messages (sorted by received time, oldest first)
+2. Read message
+3. Assign level (1 / 2 / 3)
+5. If Level 2 or 3: write reply, mark as `responded`
+6. Set a **daily read limit** (e.g. max 10 messages/day) to prevent emotional overload
+
+> ⚠️ Responder self-care note: This work involves absorbing other people's distress. Reading limit is not optional — it is a design constraint.
 
 ---
 
 ### 12.9 Prioritization Logic
 
-Messages may be prioritized based on:
+> ⚠️ **Design principle:** The people least able to articulate their pain are often the ones most in need of a response. Prioritization must not systematically exclude them.
 
-- emotional clarity
-- specificity
-- resonance with responder
+Messages are read in **chronological order by default** (oldest first). No message is skipped based on writing quality or clarity.
 
-NOT based on:
+Response level (Section 12.8) is assigned after reading — not before. Decisions about what to reply to are made from a position of having already read the message, not from surface-level signals.
+
+**The responder may note emotional resonance as a reason to write a fuller reply — but not as a reason to skip a message entirely.**
+
+NOT prioritized based on:
+- writing clarity or eloquence
 - urgency signals alone
 - frequency of user
 
@@ -417,19 +453,26 @@ NOT based on:
 
 ### 12.10 Safety Boundaries
 
-#### For high-risk content (e.g. self-harm):
+#### Responder Protocol (upon encountering high-risk content)
 
-System must:
+1. Do **not** attempt to provide therapy or emotional resolution
+2. Do **not** ignore the message entirely — acknowledge it was received
+3. Send a brief, grounded response that:
+   - Does not attempt to counsel
+   - Includes local crisis resources (e.g. Taiwan: 1925 安心專線; international: crisis text lines)
+   - Does not promise continued support from this platform
 
-- Avoid attempting therapy
-- Provide redirection resources
+Example response:
 
-Example message:
+> "I read what you wrote, and I want you to know it was received.  
+> I'm not the right person to support this safely — you deserve real-time help.  
+> [Resource name]: [number / link]"
 
-> “I may not be the right person to support this safely.  
-> You deserve real-time help.”
+#### Responder Self-Protection
 
-(Include local support resources if possible)
+- If a message causes significant distress to the responder: step away, do not reply that session
+- Assign Level 1 (no reply) if unable to respond safely — user welfare and responder welfare are both real constraints
+- Consider designating a trusted person to review safety-flagged messages if volume increases
 
 ---
 
@@ -442,7 +485,7 @@ System should set expectation:
 
 Optional message:
 
-> “Replies aren’t immediate — they take time.”
+> "Replies aren't immediate — they take time."
 
 ---
 
@@ -464,14 +507,14 @@ It is:
 
 Users should feel:
 
-- “Someone read this”
-- “I wasn’t ignored”
-- “If I’m replied to, it means something”
+- "Someone read this"
+- "I wasn't ignored"
+- "If I'm replied to, it means something"
 
 NOT:
 
-- “Why didn’t I get a reply?”
-- “I was rejected”
+- "Why didn't I get a reply?"
+- "I was rejected"
 
 ---
 
