@@ -357,26 +357,47 @@ Optional variants:
 
 ### 12.5 Identity & Retrieval
 
-#### Anonymous Code System
+#### Two-Layer System
 
-After submission:
+Retrieval uses a two-layer approach: localStorage as the primary path, anonymous code as the fallback.
 
-- Generate a **unique message code**
-- Display:
+**Layer 1 — localStorage (Primary)**
+- After submission, store the message code in the user's browser localStorage
+- When user returns to the site on the same browser, automatically surface their message status — no action required
+- Zero friction for the majority of users
 
-> "If there's a reply, you can return with this code."
+**Layer 2 — Anonymous Code (Fallback)**
+- A unique code is generated for every message at submission time
+- Displayed quietly on the confirmation screen — not emphasized, just present
+- Used when localStorage is unavailable (cleared cache, different device, different browser)
+
+#### Code Display Design
+
+After submission, show the code in a low-pressure way:
+
+> "Your message has been received. I'll take time to read it."  
+> _(small, subdued)_ `Code: XXXX-XXXX — keep this if you're on a new device`
+
+Design requirements:
+- Code must not compete visually with the confirmation message
+- One-tap copy to clipboard
+- No instruction to "save this" — tone is informational, not demanding
 
 #### Design Principles:
 
 - No account required
 - No persistent identity
-- Code = lightweight connection
+- Most users never need to think about the code
 
 ---
 
 ### 12.6 Retrieval Flow
 
-User enters code → sees:
+**localStorage path (default):**
+User returns to site → status shown automatically
+
+**Code path (fallback):**
+User enters code manually → sees:
 
 - Original message (optional: full or partial)
 - Status:
