@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MessageStatus {
+  PENDING
+  REPLIED
+  NO_REPLY
+}
+
+model Message {
+  id            String        @id @default(cuid())
+  code          String        @unique
+  content       String
+  status        MessageStatus @default(PENDING)
+  responseLevel Int?
+  reply         String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model BuryMetric {
+  id           Int      @id @default(autoincrement())
+  totalCount   Int      @default(0)
+  todayCount   Int      @default(0)
+  lastResetAt  DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
